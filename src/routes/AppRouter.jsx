@@ -22,6 +22,7 @@ const TeamDetailPage = lazy(() => import('../pages/team/TeamDetailpage'));
 const Leaderboard = lazy(() => import('../components/layout/Rankings/Leaderboard'));
 const RewardsPage = lazy(() => import('../pages/rewards/RewardsPage'));
 const MyEnrollmentsPage = lazy(() => import('../pages/Tournaments/MyEnrollmentsPage'));
+const MessagesPage = lazy(() => import('../pages/messages/MessagesPage'));
 function AuthorizedContent({ children, staff }) {
   const user = useSessionStore(state => state.user);
   return staff && !isModerator(user) ? <Redirect to="/tournaments" replace /> : <MainLayout>{children}</MainLayout>;
@@ -36,6 +37,8 @@ export default function AppRouter() {
     <Route path="/dashboard"><Private><DashboardPage /></Private></Route>
     <Route path="/profile"><Private><ProfilePage /></Private></Route>
     <Route path="/users/:id"><Private><UserProfilePage /></Private></Route>
+    <Route path="/messages/:id"><Private><MessagesPage /></Private></Route>
+    <Route path="/messages"><Private><MessagesPage /></Private></Route>
     <Route path="/tournaments/create"><Private staff><CreateTournament /></Private></Route>
     <Route path="/tournaments/:id/matches/:matchId"><Private><MatchDetailPage /></Private></Route>
     <Route path="/tournaments/:id"><Private><TournamentDetailPage /></Private></Route>
