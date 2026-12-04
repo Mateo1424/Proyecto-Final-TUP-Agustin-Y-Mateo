@@ -10,11 +10,37 @@ function Avatar({ url, name, size = 96 }) {
   </div>;
 }
 
-export function ProfileIdentity({ profile, onEdit, busy, editable = true }) {
+export function ProfileIdentity({ profile, onEdit, busy, editable = true, onOpenFollowList }) {
   const date = profile.createdAt && Number.isFinite(Date.parse(profile.createdAt)) ? new Date(profile.createdAt).toLocaleDateString('es-AR', { month: 'long', year: 'numeric' }) : null;
+  const hasSocialCounts = profile.followersCount != null || profile.followingCount != null;
   return <header className="arena-profile-identity">
     <Avatar key={profile.avatarUrl} url={profile.avatarUrl} name={profile.username} />
-    <div className="min-w-0 flex-1"><p className="arena-eyebrow">{editable ? 'Mi perfil' : 'Perfil de jugador'}</p><h1 className="arena-title">{profile.username}</h1>{date && <p className="arena-muted">Miembro desde {date}</p>}{!editable && profile.lastActive && Number.isFinite(Date.parse(profile.lastActive)) && <p className="arena-muted">Última actividad: {dateTime(profile.lastActive)}</p>}</div>
+    <div className="min-w-0 flex-1">
+      <p className="arena-eyebrow">{editable ? 'Mi perfil' : 'Perfil de jugador'}</p>
+      <h1 className="arena-title">{profile.username}</h1>
+      {date && <p className="arena-muted">Miembro desde {date}</p>}
+      {!editable && profile.lastActive && Number.isFinite(Date.parse(profile.lastActive)) && <p className="arena-muted">Última actividad: {dateTime(profile.lastActive)}</p>}
+      {!editable && (profile.mutualFollow || profile.followsMe) && (
+        <p className="arena-follow-badges">
+          {profile.mutualFollow ? <span className="arena-follow-pill is-mutual">Se siguen mutuamente</span> : <span className="arena-follow-pill">Te sigue</span>}
+        </p>
+      )}
+      {hasSocialCounts && (
+        <div className="arena-follow-counts">
+          {onOpenFollowList ? (
+            <>
+              <button type="button" className="arena-follow-count-btn" onClick={() => onOpenFollowList('followers')}><strong>{profile.followersCount ?? 0}</strong> seguidores</button>
+              <button type="button" className="arena-follow-count-btn" onClick={() => onOpenFollowList('following')}><strong>{profile.followingCount ?? 0}</strong> siguiendo</button>
+            </>
+          ) : (
+            <>
+              <span><strong>{profile.followersCount ?? 0}</strong> seguidores</span>
+              <span><strong>{profile.followingCount ?? 0}</strong> siguiendo</span>
+            </>
+          )}
+        </div>
+      )}
+    </div>
     {editable && <button type="button" disabled={Boolean(busy)} onClick={() => onEdit('avatar')} className="arena-button">Editar avatar</button>}
     <dl className="arena-profile-stats">{[['Partidas', profile.stats?.matchesPlayed], ['Ganadas', profile.stats?.wins], ['Perdidas', profile.stats?.losses], ['Empatadas', profile.stats?.draws], ['Victorias', profile.stats?.winrate == null ? null : `${profile.stats.winrate}%`]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? 'Sin datos'}</dd></div>)}</dl>
     <p className="arena-profile-note">Resumen del perfil. El Elo competitivo y los puntos de recompensa se consultan por separado.</p>

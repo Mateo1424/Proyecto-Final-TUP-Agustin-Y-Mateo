@@ -9,7 +9,7 @@ import ChatNotices from '../chat/ChatNotices.jsx';
 import { useChatStore } from '../../store/chat.js';
 import './arena.css';
 
-const destinations = [['/dashboard','Inicio'],['/profile','Mi perfil'],['/messages','Mensajes'],['/teams','Equipos'],['/team-invitations','Mis invitaciones'],['/tournaments','Torneos'],['/tournament-enrollments','Mis inscripciones'],['/rankings','Rankings'],['/rewards','Recompensas']];
+const destinations = [['/dashboard','Inicio'],['/profile','Mi perfil'],['/players','Jugadores'],['/messages','Mensajes'],['/teams','Equipos'],['/team-invitations','Mis invitaciones'],['/tournaments','Torneos'],['/tournament-enrollments','Mis inscripciones'],['/rankings','Rankings'],['/rewards','Recompensas']];
 
 export default function MainLayout({ children }) {
   const navigate = useNavigate();
@@ -20,7 +20,8 @@ export default function MainLayout({ children }) {
   const balance = useWalletStore(state => state.balance);
   const walletError = useWalletStore(state => state.error);
   const sessionId = useSessionStore(state => state.user?.id);
-  const unread = useChatStore(state => state.userId === sessionId ? state.totalUnreadCount : 0);
+  const unread = useChatStore(state => state.userId === sessionId ? (state.totalUnreadCount + (state.pendingRequestsCount || 0)) : 0);
+  const unreadNotifications = useChatStore(state => state.userId === sessionId ? (state.unreadNotificationsCount || 0) : 0);
   useEffect(() => {
     const refresh = () => { if (!document.hidden) void useWalletStore.getState().refresh(); };
     refresh(); window.addEventListener('focus', refresh);
@@ -53,7 +54,7 @@ export default function MainLayout({ children }) {
       </div>
       <div id="arena-navigation" className={`arena-navigation ${open ? 'is-open' : ''}`}>
         <nav aria-label="Navegación principal" className="arena-nav-links">
-          {destinations.map(([to,label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)} className={({isActive}) => `arena-nav-link ${isActive ? 'is-active' : ''}`}>{label}{to === '/messages' && unread > 0 && <span className="chat-unread" aria-label={`${unread} mensajes sin leer`}>{unread}</span>}</NavLink>)}
+          {destinations.map(([to,label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)} className={({isActive}) => `arena-nav-link ${isActive ? 'is-active' : ''}`}>{label}{to === '/messages' && unread > 0 && <span className="chat-unread" aria-label={`${unread} mensajes sin leer`}>{unread}</span>}{to === '/players' && unreadNotifications > 0 && <span className="chat-unread" aria-label={`${unreadNotifications} notificaciones sin leer`}>{unreadNotifications}</span>}</NavLink>)}
         </nav>
         <div className="arena-account">
           {walletError && <div role="alert" className="mb-4 text-sm"><p>No se pudo actualizar el saldo.</p><button className="arena-text-action" onClick={() => useWalletStore.getState().refresh()}>Reintentar saldo</button></div>}

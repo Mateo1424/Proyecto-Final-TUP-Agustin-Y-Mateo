@@ -1,0 +1,162 @@
+.team-chat-panel {
+  border: 1px solid var(--arena-line);
+  background: var(--arena-surface);
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+.team-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--arena-line);
+}
+.team-chat-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.team-chat-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--arena-muted);
+}
+.team-chat-status {
+  padding: 4px 10px;
+  border: 1px solid var(--arena-line);
+  font-size: 12px;
+  font-weight: 700;
+}
+.team-chat-status.is-live {
+  border-color: var(--arena-lime);
+  color: var(--arena-lime);
+}
+.team-chat-history {
+  height: 420px;
+  overflow-y: auto;
+  padding: 20px 24px;
+  background: var(--arena-bg);
+}
+.team-chat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.team-chat-bubble {
+  width: fit-content;
+  max-width: 82%;
+  padding: 12px 16px;
+  background: #17221d;
+  border: 1px solid var(--arena-line);
+  border-radius: 2px 12px 12px 12px;
+  overflow-wrap: anywhere;
+}
+.team-chat-bubble.is-own {
+  margin-left: auto;
+  background: #233322;
+  border-color: #3f583a;
+  border-radius: 12px 2px 12px 12px;
+}
+.team-chat-bubble.is-pending {
+  border-style: dashed;
+  opacity: 0.85;
+}
+.team-chat-bubble-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.team-chat-author {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--arena-text);
+  text-decoration: none;
+}
+a.team-chat-author:hover {
+  color: var(--arena-lime);
+  text-decoration: underline;
+}
+.team-chat-role {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  background: var(--arena-surface);
+  border: 1px solid var(--arena-line);
+  color: var(--arena-muted);
+}
+.team-chat-role.is-captain {
+  border-color: var(--arena-lime);
+  color: var(--arena-lime);
+}
+.team-chat-text {
+  margin: 4px 0 6px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.team-chat-bubble time,
+.team-chat-bubble > span {
+  display: block;
+  font-size: 11px;
+  color: var(--arena-muted);
+}
+.team-chat-state {
+  color: var(--arena-muted);
+  padding: 16px 0;
+  line-height: 1.6;
+}
+.team-chat-error {
+  color: #ffad98;
+  padding: 10px 0;
+}
+.team-chat-more {
+  display: block;
+  margin: 0 auto 16px;
+}
+.team-chat-jump {
+  padding: 8px 24px;
+  text-align: left;
+}
+.team-chat-composer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--arena-line);
+  background: var(--arena-surface);
+}
+.team-chat-composer textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  max-height: 180px;
+  background: var(--arena-bg);
+  border: 1px solid #5f7265;
+  padding: 12px;
+  color: var(--arena-text);
+  font: inherit;
+}
+.team-chat-composer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 720px) {
+  .team-chat-header,
+  .team-chat-history,
+  .team-chat-composer {
+    padding: 16px;
+  }
+  .team-chat-bubble {
+    max-width: 94%;
+  }
+}

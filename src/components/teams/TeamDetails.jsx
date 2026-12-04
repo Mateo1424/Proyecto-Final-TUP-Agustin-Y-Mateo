@@ -39,7 +39,7 @@ export function TeamRoster({ team, members, user, isCaptain, onToggleStarter, on
     {members.length ? <ul className="team-roster">{members.map(member => {
       const memberIsCaptain = member.userId === team.captainId;
       return <li key={member.userId}>
-        <div className="team-roster-member"><p><strong>{member.username}</strong>{user?.id === member.userId && <span className="team-roster-self">Tú</span>}</p><p className="team-roster-role">{memberIsCaptain ? 'Capitán' : `Rol: ${member.role || 'Miembro'}`}</p></div>
+        <div className="team-roster-member"><p>{user?.id === member.userId ? <strong>{member.username}</strong> : <Link to={`/users/${member.userId}`}><strong>{member.username}</strong></Link>}{user?.id === member.userId && <span className="team-roster-self">Tú</span>}</p><p className="team-roster-role">{memberIsCaptain ? 'Capitán' : `Rol: ${member.role || 'Miembro'}`}</p></div>
         <span className={member.isStarter ? 'team-roster-position is-starter' : 'team-roster-position'}>{member.isStarter ? 'Titular' : 'Suplente'}</span>
         {isCaptain && !memberIsCaptain && <div className="team-roster-controls"><button onClick={() => onToggleStarter(member)} className="arena-button" aria-label={`Cambiar a ${member.isStarter ? 'Suplente' : 'Titular'} a ${member.username}`}>Cambiar a {member.isStarter ? 'Suplente' : 'Titular'}</button><button onClick={() => onRemoveMember(member.userId, member.username)} className="arena-button team-detail-danger" aria-label={`Expulsar a ${member.username}`}>Expulsar</button></div>}
       </li>;

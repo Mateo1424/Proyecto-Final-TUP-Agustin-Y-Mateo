@@ -6,6 +6,7 @@ import TeamInvitationsPanel from '../../components/team/TeamInvitationsPanel';
 import CurrentEloPanel from '../../components/rankings/CurrentEloPanel';
 import { TeamIdentity, TeamRoster } from '../../components/teams/TeamDetails';
 import TeamEditDialog from '../../components/teams/TeamEditDialog';
+import TeamChatPanel from '../../components/teams/TeamChatPanel';
 import './team-detail.css';
 
 export default function TeamDetailPage() {
@@ -180,6 +181,19 @@ export default function TeamDetailPage() {
             <button onClick={() => navigate(-1)} className="arena-detail-link team-detail-back">← Volver a equipos</button>
             <TeamIdentity team={team} members={members} isCaptain={isCaptain} isMember={isMember} joining={joining} leaving={leaving} onEdit={() => setIsEditingTeam(true)} onJoin={handleJoin} onLeave={handleLeave} />
             <TeamRoster team={team} members={members} user={user} isCaptain={isCaptain} onToggleStarter={handleToggleStarter} onRemoveMember={handleRemoveMember} />
+            {isMember ? (
+                <TeamChatPanel
+                    teamId={team.id}
+                    teamName={team.name}
+                    teamTag={team.tag}
+                    memberCount={members.length}
+                    userId={user?.id}
+                />
+            ) : (
+                <section className="team-detail-panel mt-6" aria-label="Chat del equipo">
+                    <p className="arena-muted">Chat del equipo: unite al equipo para conversar en tiempo real con sus integrantes.</p>
+                </section>
+            )}
             <div className="team-detail-elo"><CurrentEloPanel prototype kind="teams" entityId={team.id} games={[team.gameName]} /></div>
             {isCaptain && <div className="team-detail-invitations"><TeamInvitationsPanel key={team.id} teamId={team.id} /></div>}
             {isCaptain && isEditingTeam && <TeamEditDialog form={editTeamForm} setForm={setEditTeamForm} saving={saving} onSubmit={handleUpdateTeamSubmit} onClose={() => setIsEditingTeam(false)} />}

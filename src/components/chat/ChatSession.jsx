@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { HubConnectionBuilder, LogLevel } from '@microsoft/signalr';
 import { API_URL } from '../../config.js';
 import { chatApi } from '../../api/chat.js';
+import { socialApi } from '../../api/social.js';
 import { createChatRuntime, chatHubUrl } from '../../utils/chatRuntime.js';
 import { bindChatRuntime, useChatStore } from '../../store/chat.js';
 import { useSessionStore } from '../../store/session.js';
@@ -11,7 +12,7 @@ export default function ChatSession() {
   useEffect(() => {
     if (!userId) return;
     const connection = new HubConnectionBuilder().withUrl(chatHubUrl(API_URL), { withCredentials: true }).withAutomaticReconnect().configureLogging(LogLevel.None).build();
-    const runtime = createChatRuntime({ userId, connection, api: chatApi, onChange: state => useChatStore.setState(state, true), onUnauthorized: () => window.dispatchEvent(new Event('session-expired')) });
+    const runtime = createChatRuntime({ userId, connection, api: chatApi, socialApi, onChange: state => useChatStore.setState(state, true), onUnauthorized: () => window.dispatchEvent(new Event('session-expired')) });
     bindChatRuntime(runtime);
     useChatStore.setState(runtime.getState(), true);
     void runtime.start();

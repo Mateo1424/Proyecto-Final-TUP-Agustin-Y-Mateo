@@ -11,6 +11,7 @@ const RegisterPage = lazy(() => import('../pages/RegisterPage'));
 const DashboardPage = lazy(() => import('../pages/DashboardPage'));
 const ProfilePage = lazy(() => import('../pages/profile/ProfilePage'));
 const UserProfilePage = lazy(() => import('../pages/profile/UserProfilePage'));
+const PlayersPage = lazy(() => import('../pages/players/PlayersPage'));
 const TournamentsPage = lazy(() => import('../pages/Tournaments/TournamentsPage'));
 const TournamentDetailPage = lazy(() => import('../pages/Tournaments/TournamentDetailsModal'));
 const CreateTournament = lazy(() => import('../pages/Tournaments/CreateTournament'));
@@ -36,7 +37,9 @@ export default function AppRouter() {
     <Route path="/register"><SessionRoute authenticated={false}><RegisterPage /></SessionRoute></Route>
     <Route path="/dashboard"><Private><DashboardPage /></Private></Route>
     <Route path="/profile"><Private><ProfilePage /></Private></Route>
+    <Route path="/players"><Private><PlayersPage /></Private></Route>
     <Route path="/users/:id"><Private><UserProfilePage /></Private></Route>
+    <Route path="/users"><Redirect to="/players" replace /></Route>
     <Route path="/messages/:id"><Private><MessagesPage /></Private></Route>
     <Route path="/messages"><Private><MessagesPage /></Private></Route>
     <Route path="/tournaments/create"><Private staff><CreateTournament /></Private></Route>
